@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a hospital ward and learn how to make it safer in CareQuest: Hazard Hunter.">
+  <meta name="theme-color" content="#0c191d">
+  <title>CareQuest: Hazard Hunter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="engine.js"></script>
+  <script defer src="hazards.js"></script>
+  <script defer src="progress.js"></script>
+  <script defer src="ward.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <div class="brand-icon" aria-hidden="true"><i></i></div>
+      <span class="wordmark">Care<span>Quest</span></span>
+      <span class="header-divider" aria-hidden="true"></span>
+      <span class="header-title">Hazard Hunter</span>
+    </div>
+    <div class="header-actions">
+      <span class="save-status"><i aria-hidden="true"></i><span id="save-status">Progress saved on this device</span></span>
+      <button id="settings" class="icon-button" type="button" aria-label="Settings"><span aria-hidden="true">⚙</span><span class="settings-text">Settings</span></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="game-column" aria-label="Hospital ward game">
+      <div id="stage" class="stage intro">
+        <canvas id="world" aria-label="3D hospital ward"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
+        <div class="location"><span class="location-icon" aria-hidden="true">⌖</span><span>Hospital ward</span></div>
+        <button id="camera" class="camera-button" type="button" hidden><span aria-hidden="true">▣</span> <span id="camera-label">First person</span> <kbd>C</kbd></button>
+        <div id="markers" class="markers" aria-hidden="true"></div>
+        <div id="reticle" class="reticle" aria-hidden="true" hidden></div>
+        <div id="welcome" class="welcome">
+          <div class="welcome-label"><span></span> YOUR FIRST SHIFT</div>
+          <h1>Hazard<br>Hunter<span>.</span></h1>
+          <p>Explore the ward, spot what could cause harm and make it safe.</p>
+          <button id="start" class="primary" type="button"><span class="play-icon" aria-hidden="true"></span><span>Start shift</span></button>
+        </div>
+        <div id="objective" class="objective" hidden>
+          <span class="objective-icon" aria-hidden="true">◎</span>
+          <div><span id="objective-label" class="eyebrow">CURRENT OBJECTIVE</span><strong id="objective-text" aria-live="polite"></strong></div>
+        </div>
+        <div id="interaction" class="interaction" hidden>
+          <button id="interact" class="interact-button" type="button"><kbd>E</kbd><span id="interaction-label"></span></button>
+        </div>
+        <div id="feedback" class="feedback" role="status" hidden></div>
+        <div id="touch-controls" class="touch-controls" hidden>
+          <div class="dpad" role="group" aria-label="Movement">
+            <button type="button" data-key="w" aria-label="Move forward">↑</button>
+            <button type="button" data-key="a" aria-label="Step left">←</button>
+            <button type="button" data-key="s" aria-label="Move back">↓</button>
+            <button type="button" data-key="d" aria-label="Step right">→</button>
+          </div>
+        </div>
+        <div id="graphics-error" class="graphics-error" role="alert" hidden></div>
+      </div>
+      <div class="controls" aria-label="Game controls">
+        <div class="key-group"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Move</div>
+        <div class="key-group"><span class="mouse-icon" aria-hidden="true"></span> Drag to look <span class="alt-control">/ <kbd>←</kbd><kbd>→</kbd></span></div>
+        <div class="key-group"><kbd>E</kbd> Interact</div>
+        <div class="key-group"><kbd>C</kbd> Camera</div>
+        <div class="touch-hint">Use the direction buttons to move. Drag the ward to look around.</div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Shift progress">
+      <section class="panel mission-panel">
+        <div class="section-heading"><span class="section-icon mission-icon" aria-hidden="true">◎</span><div><h2>Ward safety check</h2><p>Your shift mission</p></div></div>
+        <div class="progress-heading"><span>Hazards resolved</span><strong><span id="hazard-count">0</span> <span class="progress-total">/ 6</span></strong></div>
+        <progress id="hazard-progress" max="6" value="0" aria-label="Hazards resolved"></progress>
+        <ol id="mission-list" class="mission-list"></ol>
+        <div class="brief-status"><span class="brief-dot" aria-hidden="true"></span><span id="mission-status">Start your shift to meet your supervisor.</span></div>
+      </section>
+      <section class="panel rank-panel">
+        <div class="section-heading"><span class="section-icon rank-icon" aria-hidden="true">✦</span><div><h2>Trainee</h2><p>Healthcare worker</p></div><strong class="rank-xp"><span id="xp">0</span> XP</strong></div>
+        <div class="badge-heading">Shift badges <span id="badge-count">0 / 3</span></div>
+        <ul id="badges" class="badges" aria-label="Shift badges"></ul>
+        <button id="report-button" class="secondary report-button" type="button" hidden>View shift report</button>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer"><span>CareQuest <span class="footer-dot">·</span> Level 1 Health and Social Care</span></footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <div class="dialog-top"><span id="dialog-kicker" class="eyebrow"></span><button id="close-dialog" class="icon-button close-button" aria-label="Close" type="button">×</button></div>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <div id="dialog-actions" class="dialog-actions"></div>
+    </div>
+  </dialog>
+</body>
+</html>
